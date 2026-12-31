@@ -96,25 +96,46 @@ Interpreter  walks the AST, with scoped environments for functions
 |---|---|---|
 | `tempo` | print | `tinggalikeun`, `tulis` |
 | `mun` | if | `lamun` |
+| `lain` | else (`lain mun` = else if) | - |
+| `salila` | while loop | - |
+| `keur` ... `dina` | for each ... in a list or string | - |
 | `teu` | not | `henteu` |
+| `jeung` | and | - |
+| `atawa` | or | - |
+| `bener` | true | - |
+| `salah` | false | - |
 | `nanya` | ask for input | `tanya` |
 | `mimiti` | begin block | `mimitian` |
 | `beres` | end block | `rengse` |
+| `eureun` | break out of a loop | `berenti` |
 | `lanjut` | continue | `lajeng` |
 | `jieun` | define function | `gawe` |
+| `balik` | return a value from a function | - |
 | `euweuh` | empty / null | `kosong` |
-| `wilangan` | number | `angka` |
 | `aya` | declare variable | - |
 | `urang` | I (loma) | - |
 | `maneh` | you (loma) | - |
 
+### Built-in functions
+
+| Function | What it does |
+|---|---|
+| `nanya("...")` | Print the prompt, read one line of input, return it as a string |
+| `panjang(x)` | Length of a string or list |
+| `tulisan(x)` | Convert a value to its string form (`bener`, `salah`, `euweuh`, lists) |
+| `wilangan(x)` | Convert to an integer, truncating any fraction (alias `angka`) |
+| `desimal(x)` | Convert to a decimal number, keeping the fraction |
+| `daptar(a, b, ...)` | Build a list from the arguments |
+| `acak(n)` | Random integer from 0 up to `n - 1` |
+| `acak(a, b)` | Random integer from `a` to `b`, both included |
+
 ## Tests
 
 ```bash
-node --test tes/sunda.test.js
+node --test tes/*.test.js
 ```
 
-The tests run the non-interactive examples, a stdin calculator, and the behavior of `nanya` at end of input: the program stops with an error message instead of looping forever.
+The tests run the non-interactive examples, a stdin calculator, and the behavior of `nanya` at end of input: the program stops with an error message instead of looping forever. A second test file checks that every keyword and built-in used by the examples is documented in this README, so the examples and the documentation cannot drift apart.
 
 ## Limitations
 
